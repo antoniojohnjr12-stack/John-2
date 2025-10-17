@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Snake - Jogo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Tela inicial (landing) -->
+    <section id="startScreen" class="start-screen">
+      <h1>Bem-vindo ao Snake</h1>
+      <p>Use as setas do teclado ou WASD para controlar a cobrinha. Clique em Entrar para começar.</p>
+      <div class="start-actions">
+        <button id="enterBtn" class="primary">Entrar</button>
+        <button id="openReadme">Como jogar</button>
+      </div>
+    </section>
+
+    <!-- Área do jogo (iniciada ao clicar Entrar) -->
+    <section id="gameScreen" class="game-screen hidden">
+      <div class="topbar">
+        <h2>Snake</h2>
+        <div class="controls">
+          <div class="score">Pontuação: <span id="score">0</span></div>
+          <div class="buttons">
+            <label for="speed">Velocidade:</label>
+            <select id="speed">
+              <option value="6">Lenta</option>
+              <option value="8" selected>Normal</option>
+              <option value="12">Rápida</option>
+            </select>
+            <button id="menuBtn">Menu</button>
+            <button id="restart">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+
+      <canvas id="game" width="600" height="600"></canvas>
+
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-content">
+          <h2>Game Over</h2>
+          <p>Sua pontuação: <span id="finalScore">0</span></p>
+          <div class="overlay-actions">
+            <button id="overlayRestart">Jogar de novo</button>
+            <button id="overlayMenu">Voltar ao menu</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="hint">Use as setas do teclado ou WASD para mover a cobrinha.</p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
